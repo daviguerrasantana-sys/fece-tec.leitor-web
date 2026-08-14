@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitor Acessível</title>
+    <link rel="stylesheet" href="leitor.style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Leitor Acessível</h1>
+            <p>Cole o link de um site abaixo para ouvir o seu conteúdo.</p>
+        </header>
+
+        <main>
+            <div class="input-group">
+                <p>Ou escolha um arquivo HTML do seu computador:</p>
+                <input type="file" id="arquivoInput" accept=".html">
+                <input type="url" id="urlInput" placeholder="Ex: https://pt.wikipedia.org/wiki/Brasil" aria-label="Campo para colar o link do site">
+                <button id="btnLer">Ler em Voz Alta</button>
+                <button id="btnParar" class="btn-parar">Parar Leitura</button>
+            </div>
+
+            <section id="resultado" aria-live="polite">
+                </section>
+        </main>
+    </div>
+
+    <script src="leitor.script.js"></script>
+</body>
+</html>
