@@ -10,18 +10,29 @@
     <div class="container">
         <header>
             <h1>Leitor Acessível</h1>
-            <p>Cole o link de um site abaixo para ouvir o seu conteúdo.</p>
+            <p>Cole o link de um site ou escolha um arquivo HTML do seu computador para ouvir o conteúdo.</p>
         </header>
 
         <main>
             <div class="input-group">
-                <p>Ou escolha um arquivo HTML do seu computador:</p>
-                <input type="file" id="arquivoInput" accept=".html">
                 <input type="url" id="urlInput" placeholder="Ex: https://pt.wikipedia.org/wiki/Brasil" aria-label="Campo para colar o link do site">
                 <button id="btnLer">Ler em Voz Alta</button>
                 <button id="btnParar" class="btn-parar">Parar Leitura</button>
             </div>
 
+             <div class="file-upload-group">
+                <p class="titulo-upload">Ou carregue um arquivo do seu computador:</p>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <label for="arquivoInput" class="btn-arquivo" tabindex="0" role="button">
+                        📁 Escolher Arquivo HTML
+                    </label>
+                    <button id="btnRemoverArquivo" class="btn-parar" style="display: none; padding: 12px; font-size: 1rem;">
+                        ❌ Remover Arquivo
+                    </button>
+                </div>
+                <input type="file" id="arquivoInput" accept=".html" class="input-file-oculto">
+                <span id="nomeArquivoSelecionado" class="nome-arquivo">Nenhum arquivo selecionado</span>
+             </div>
             <section id="resultado" aria-live="polite">
                 </section>
         </main>

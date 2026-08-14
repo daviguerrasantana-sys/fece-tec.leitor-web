@@ -1,7 +1,7 @@
-/* Configurações básicas e tipografia clara */
+/* Configurações básicas e cores de alto contraste */
 body {
     font-family: Arial, sans-serif;
-    background-color: #121212; /* Fundo escuro para conforto visual */
+    background-color: #121212;
     color: #ffffff;
     margin: 0;
     padding: 20px;
@@ -16,7 +16,7 @@ body {
 
 h1 {
     font-size: 2.5rem;
-    color: #4da6ff; /* Azul claro de alto contraste */
+    color: #4da6ff;
 }
 
 p {
@@ -24,12 +24,12 @@ p {
     line-height: 1.6;
 }
 
-/* Campos de entrada e botões grandes */
+/* Campos de entrada e botões principais */
 .input-group {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 input[type="url"] {
@@ -39,6 +39,15 @@ input[type="url"] {
     border-radius: 8px;
     background-color: #242424;
     color: #ffffff;
+    outline: none;
+}
+
+/* Destaque visual ao focar (Teclado/Mouse) */
+input[type="url"]:focus,
+button:focus,
+.btn-arquivo:focus {
+    border-color: #ffcc00;
+    box-shadow: 0 0 12px #ffcc00;
 }
 
 button {
@@ -50,22 +59,75 @@ button {
     background-color: #4da6ff;
     color: #000000;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: all 0.2s ease;
 }
 
 button:hover {
     background-color: #1a8cff;
+    transform: translateY(-2px);
 }
 
 .btn-parar {
     background-color: #ff4d4d;
+    color: #ffffff;
 }
 
 .btn-parar:hover {
     background-color: #cc0000;
 }
 
-/* Área onde o texto extraído vai aparecer */
+/* --- Estilização do Botão de Upload de Arquivo --- */
+.file-upload-group {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px dashed #4da6ff;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.titulo-upload {
+    margin: 0;
+    font-weight: bold;
+}
+
+/* Oculta o botão nativo feio do navegador */
+.input-file-oculto {
+    display: none;
+}
+
+/* Estilo do novo botão verde decorado */
+.btn-arquivo {
+    display: inline-block;
+    padding: 14px 22px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #2e7d32;
+    border: 2px solid #4caf50;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.btn-arquivo:hover {
+    background-color: #388e3c;
+    border-color: #81c784;
+    transform: translateY(-2px);
+}
+
+.nome-arquivo {
+    font-size: 1rem;
+    color: #aaaaaa;
+    font-style: italic;
+}
+
+/* Área de resultados */
 #resultado {
     background-color: #1e1e1e;
     padding: 20px;
@@ -75,5 +137,5 @@ button:hover {
 
 .tag-aviso {
     font-weight: bold;
-    color: #ffcc00; /* Amarelo para destacar o que é botão/imagem/título */
+    color: #ffcc00;
 }
